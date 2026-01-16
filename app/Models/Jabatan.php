@@ -16,4 +16,9 @@ class Jabatan extends Model
         'uang_makan_perhari'
     ];
     public $timestamps = false;
+
+    public function jabatanKaryawans()
+    {
+        return $this->hasMany(JabatanKaryawan::class);
+    }
 }

@@ -6,16 +6,30 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Hash;
 use Alert;
+use DataTables;
 
 class UserController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::all();
-        return view('users.index', compact('users'));
+        if ($request->ajax()) {
+            $users = User::select('id', 'name', 'email', 'level');
+            return DataTables::of($users)
+                ->addColumn('action', function ($row) {
+                    $btn = '<a href="' . route('pengguna.edit', $row->id) . '" class="btn btn-warning btn-sm">EDIT</a>';
+                    $btn .= ' <form action="' . route('pengguna.destroy', $row->id) . '" method="post" style="display:inline;">';
+                    $btn .= '<button type="submit" class="btn btn-danger btn-sm">HAPUS</button>';
+                    $btn .= '</form>';
+                    return $btn;
+                })
+                ->addIndexColumn()
+                ->rawColumns(['action'])
+                ->make(true);
+        }
+        return view('users.index');
     }
 
     /**

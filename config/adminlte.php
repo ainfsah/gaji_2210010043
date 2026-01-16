@@ -321,6 +321,16 @@ return [
             'route' => 'pengguna.index',
             'icon' => 'fas fa-fw fa-user',
         ],
+        [
+            'text' => 'Jabatan',
+            'route' => 'jabatan.index',
+            'icon' => 'fas fa-fw fa-briefcase',
+        ],
+        [
+            'text' => 'Jabatan Karyawan',
+            'route' => 'jabatan-karyawan.index',
+            'icon' => 'fas fa-fw fa-users',
+        ],
         ['header' => 'account_settings'],
         [
             'text' => 'profile',

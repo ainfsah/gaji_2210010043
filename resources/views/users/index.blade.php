@@ -1,6 +1,7 @@
 @extends('adminlte::page')
 
 @section('title', 'Data Pengguna')
+@section('plugins.Datatables', true)
 
 @section('content_header')
     <h1 class="m-0 text-dark">Data Pengguna</h1>
@@ -16,35 +17,16 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <tr>
-                                <th>NO.</th>
-                                <th>NAMA LENGKAP</th>
-                                <th>EMAIL</th>
-                                <th>LEVEL</th>
-                                <th class="text-center">AKSI</th>
-                            </tr>
-                            @php
-                                $no = 1;
-                            @endphp
-                            @foreach ($users as $user)
+                        <table class="table table-bordered table-striped" id="pengguna">
+                            <thead>
                                 <tr>
-                                    <td>{{ $no++ }}</td>
-                                    <td>{{ $user->name }}</td>
-                                    <td>{{ $user->email }}</td>
-                                    <td>{{ $user->level }}</td>
-
-                                    <td class="text-center">
-                                    <form action="{{ route('pengguna.destroy', $user->id) }}" method="post">
-                                        @method('DELETE')
-                                        @csrf
-                                        <a href="{{ route('pengguna.edit', $user->id) }}" class="btn btn-md btn-warning">EDIT</a>
-                                        <button type="submit" class="btn btn-md btn-danger">HAPUS</button>
-                                    </form>
-                                    </td>
-
+                                    <th>NO.</th>
+                                    <th>NAMA LENGKAP</th>
+                                    <th>EMAIL</th>
+                                    <th>LEVEL</th>
+                                    <th class="text-center">AKSI</th>
                                 </tr>
-                            @endforeach
+                            </thead>
                         </table>
                     </div>
                 </div>
@@ -52,3 +34,46 @@
         </div>
     </div>
 @stop
+
+@push('js')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var dataTable = $('#pengguna').DataTable({
+                processing: true,
+                serverSide: true,
+                autoWidth: false,
+                stateSave: true,
+                "order": [
+                    [0, "desc"]
+                ],
+                ajax: '{{ route('pengguna.index') }}',
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'name',
+                        name: 'name'
+                    },
+                    {
+                        data: 'email',
+                        name: 'email'
+                    },
+                    {
+                        data: 'level',
+                        name: 'level'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false,
+                        'sClass': 'text-center'
+                    }
+                ]
+            });
+        });
+    </script>
+@endpush
